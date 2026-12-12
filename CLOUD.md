@@ -40,6 +40,10 @@ These are **vendor-embedded and identical in every shipped device** — not user
 
 Treat responsibly — the call-log table can contain metadata for real devices.
 
+### On-device NVS (plaintext)
+
+The NVS partition stores the configured WiFi credentials in **plaintext** (NVS encryption is not enabled): `sta.ssid` + `sta.pswd`, plus the device serial (`key1`). Anyone who dumps the flash can read the owner's home WiFi password. Values redacted.
+
 ## Local provisioning / setup portal
 
 - AP mode: SSID **`Santa Phone`**, captive portal at `http://192.168.4.1` (also `santasmagicaltelephone.local`)
