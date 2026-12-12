@@ -45,6 +45,8 @@ A row of 5 gold/solder pads near the ESP32 module. Only the `J4` name is silkscr
 - adapter **RX → pad 1** (TXD0)
 - adapter **GND → pad 3** (GND)
 
+**Wire colors** (as wired on the reference board, left → right): pad 1 = **blue** (TXD0), pad 2 = **purple** (RXD0), pad 3 = **gray** (GND), pad 4 = **white** (IO0, shorted to pad 3), pad 5 = **black** (unused). The images use these same colors.
+
 **Enter download mode:**
 
 1. Solder/short **pad 4 (IO0) to pad 3 (GND)** — or hold IO0 low.
