@@ -39,11 +39,26 @@ Active slot = `ota_1` (otadata `seq=2` → `(2-1) % 2 = 1`).
 
 **Conclusion:** forging an OTA the stock firmware accepts requires the RSA-3072 *private* key, which is not on the device → **impossible**. But the bootloader has no Secure Boot, so an unsigned app can be flashed directly over UART to `factory`/`ota_0`/`ota_1`. For OTA on *replacement* firmware, disable `CONFIG_SECURE_SIGNED_ON_UPDATE_NO_SECURE_BOOT` (or use your own key).
 
-## GPIO pin map — not yet recovered
+## GPIO pin map — extracted (Xtensa disassembly)
 
-- BSP source: `./components/santa_magical_telephone_bsp/santa_magical_telephone.c`
-- Log tags present: `bsp_i2c_init`, `santa_led_configure_gpio`, `santa_buttons_init`, `santa_media_init`, `santa_ringtone`, `build_capturer_system`, `build_renderer_system`, `SANTA_BOARD`, `SANTA_BUTTONS`, `SANTA_CAPTURE`, `SANTA_RINGTONE`.
-- Pin numbers are immediates in the Xtensa code (not in `.rodata`), so they need a Xtensa disassembler (`xtensa-esp32s3-elf-objdump` or capstone with Xtensa). Not yet extracted.
+Disassembled with `xtensa-esp32s3-elf-objdump` (crosstool-NG esp-14.2.0). IROM file `0xa00020..0xba391c` @ `0x42000020`; DROM `0x8f0020..0x9ff4cc` @ `0x3c1b0020`. Key BSP functions: `bsp_i2c_init` @ `0x42031528`, `santa_buttons_init` @ `0x420315c4`, `santa_led_configure_gpio` @ `0x4211f5dc`.
+
+| Signal | GPIO | Evidence |
+|---|---|---|
+| ES8311 I2C SDA | 17 | `movi.n a9,17` → `sda_io_num` |
+| ES8311 I2C SCL | 18 | `movi.n a9,18` → `scl_io_num` |
+| ES8311 I2S MCLK | 16 | board descriptor DROM `0x3c23b9f7` |
+| ES8311 I2S BCLK | 2 | same |
+| ES8311 I2S LRCK (WS) | 1 | same |
+| ES8311 I2S DIN | 10 | same |
+| ES8311 I2S DOUT | 8 | same |
+| NS4150 amp enable (PA) | 48 | `in_out: {codec: ES8311, pa: 48, pa_gain: 6}` |
+| Call button | 6 | `movi.n a10,6` + "Call button initialized on GPIO%d" |
+| Hook button | 7 | "Hook button initialized on GPIO%d" |
+| Test button | 4 | "Test button initialized on GPIO%d" |
+| LED | 5, 15 | `pin_bit_mask=0x8020` = (1<<5)|(1<<15) |
+
+Board catalog also holds a `SANTA_MAGICAL_TELEPHONE_V2` (bclk 9, ws 45, ES7210 input codec) but only V1 is referenced live.
 
 ## Secrets found (REDACTED)
 
