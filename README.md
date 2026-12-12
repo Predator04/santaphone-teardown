@@ -20,6 +20,7 @@ The board is an ESP32-S3 + ES8311 codec + NS4150 amp — the same hardware famil
 - [CLOUD.md](CLOUD.md) — cloud architecture: Firebase RTDB, the main API, LiveKit WebRTC, endpoints
 - [SERVER.md](SERVER.md) — how to run your own server (reflash or DNS-redirect paths, reference STT/LLM/TTS stack)
 - [tools/](tools/) — the scripts used to dump the firmware and watch the boot log
+- [AI-AGENT-GUIDE.md](AI-AGENT-GUIDE.md) — a playbook for an AI assistant to coach someone through the whole process
 
 ## Images
 
