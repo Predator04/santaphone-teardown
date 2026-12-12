@@ -62,6 +62,23 @@ The full 16 MB dump takes ~3.5 min at 921600 baud (210 s observed).
 
 > **Watch out:** a serial *monitor* holding the same COM port steals esptool's sync responses. Close any monitor before running esptool.
 
+## Audio codec pinout (for custom firmware)
+
+The audio path is **ES8311** (codec) + **NS4150** (amp). The ES8311 I2C address is **`0x18`**.
+
+The exact GPIO wiring for *this* board is not in the public xiaozhi repo (it's a custom board) — it must be extracted from the firmware dump (the `santa_magical_telephone_bsp` component holds the pin assignments) or probed with a multimeter. The pins to determine:
+
+| Signal | Direction | Notes |
+|---|---|---|
+| ES8311 I2C SDA / SCL | ESP32 → codec | 2 pins (control) |
+| ES8311 I2S MCLK / BCLK / LRCK | ESP32 → codec | 3 pins (clock) |
+| ES8311 DSDIN (playback) | ESP32 → codec | 1 pin |
+| ES8311 ASDOUT (capture) | codec → ESP32 | 1 pin |
+| NS4150 CTRL (amp enable) | ESP32 → amp | 1 pin |
+| Call button | → ESP32 | 1 pin |
+
+Reference firmware: [iotsystem/xiaozhi-esp32](https://github.com/iotsystem/xiaozhi-esp32) — see its custom-board guide for how to add a new board definition once the pins are known.
+
 ## Boot log
 
 Normal boot:

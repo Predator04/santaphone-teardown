@@ -1,6 +1,17 @@
-# Santa Phone Teardown — Santa's Magical Telephone
+# Santa Phone Teardown — `AI_phone_es8311 R1 v1.5` board
 
-Reverse-engineering documentation for the **Santa's Magical Telephone** (Mr. Christmas, FCC ID `2A45Z-12948`) — an ESP32-S3-powered AI toy phone that lets kids have live two-way voice chats with a cloud "Santa" AI.
+Reverse-engineering documentation for the **Santa's Magical Telephone** (Mr. Christmas, model 12948, FCC ID `2A45Z-12948`) — an ESP32-S3-powered AI toy phone that lets kids have live two-way voice chats with a cloud "Santa" AI.
+
+## Naming / how to find this
+
+The board is generic OEM hardware with several names. If you're searching for it, try:
+
+- Board silkscreen: **`AI_phone_es8311 R1 v1.5`** (also written "AI Phone ES8311")
+- Device: **Santa's Magical Telephone** / **Santa Phone** / **SantaPhone**
+- Brand: **Mr. Christmas** · FCC ID `2A45Z-12948` · model `12948`
+- Chips: **ESP32-S3-WROOM-1** · **ES8311** · **NS4150** · xiaozhi
+
+The board is an ESP32-S3 + ES8311 codec + NS4150 amp — the same hardware family as the open-source *xiaozhi* AI-phone boards, so the xiaozhi firmware ecosystem applies to it.
 
 ## What's here
 
