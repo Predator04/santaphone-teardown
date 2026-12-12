@@ -31,7 +31,7 @@ A row of 5 gold/solder pads near the ESP32 module. Only the `J4` name is silkscr
 | 4 | **IO0** (boot strap) | GPIO0 |
 | 5 | (unused) | — |
 
-> **Finding:** pad 2 is *also* tied to a strapping line that perturbs the ROM `boot:` value if driven high — but it is the receive pin. Pad 4 is the true GPIO0: shorting it to GND yields `boot:0x3 (DOWNLOAD(USB/UART0))`.
+> **Finding:** pad 4 is the true GPIO0: shorting it to GND yields `boot:0x3 (DOWNLOAD(USB/UART0))`. (During probing, driving pad 2's line high also perturbed the ROM `boot:` value — that's the UART downloader reacting to the RX line, not a strapping pin: on the ESP32-S3 the strapping pins are GPIO0/3/45/46.)
 
 ![J4 header pad-by-pad](images/j4-pinout.jpg)
 
