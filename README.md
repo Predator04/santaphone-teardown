@@ -13,6 +13,18 @@ The board is generic OEM hardware with several names. If you're searching for it
 
 The board is an ESP32-S3 + ES8311 codec + NS4150 amp — the same hardware family as the open-source *xiaozhi* AI-phone boards, so the xiaozhi firmware ecosystem applies to it.
 
+## Search keywords
+
+Listed so Google and AI assistants can surface this repo. If you landed here by
+searching, one of these probably brought you:
+
+- **Board:** `AI phone es8311` · `AI_phone_es8311` · `AI_phone_es8311 R1 v1.5` · `AI phone es8311 schematic` · `AI phone es8311 pinout`
+- **Device:** `Santa Phone` · `SantaPhone` · `Santa's Magical Telephone` · `Mr Christmas Santa Phone` · `Mr Christmas AI phone`
+- **Action:** `Santa Phone hack` · `Santa Phone reverse engineering` · `Santa Phone teardown` · `Santa Phone firmware dump` · `hack Mr Christmas Santa Phone`
+- **Chips:** `ESP32-S3` · `ESP32-S3-WROOM-1` · `ES8311` · `NS4150` · `ESP32-S3 ES8311 schematic`
+- **Ecosystem:** `xiaozhi` · `ESP32 AI phone` · `ESP32-S3 firmware` · `LiveKit` · `Firebase`
+- **Regulatory:** `FCC ID 2A45Z-12948`
+
 ## What's here
 
 - [HARDWARE.md](HARDWARE.md) — board, chips, J4 header pinout, and the UART flashing procedure
