@@ -19,6 +19,7 @@ The board is an ESP32-S3 + ES8311 codec + NS4150 amp — the same hardware famil
 - [FIRMWARE.md](FIRMWARE.md) — firmware image details (ESP-IDF, app version, flash layout, libraries)
 - [CLOUD.md](CLOUD.md) — cloud architecture: Firebase RTDB, the main API, LiveKit WebRTC, endpoints
 - [SERVER.md](SERVER.md) — how to run your own server (reflash or DNS-redirect paths, reference STT/LLM/TTS stack)
+- [tools/](tools/) — the scripts used to dump the firmware and watch the boot log
 
 ## Images
 
