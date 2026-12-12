@@ -22,9 +22,17 @@ The board is an ESP32-S3 + ES8311 codec + NS4150 amp — the same hardware famil
 
 ## Images
 
-- [`images/j4-pinout.jpg`](images/j4-pinout.jpg) — annotated board photo, pad-by-pad
-- [`images/wiring.png`](images/wiring.png) — adapter ↔ board wiring diagram
-- [`images/wired.jpg`](images/wired.jpg) — the board actually wired for a dump (real-world reference)
+### J4 header — pad by pad
+
+![J4 header pinout, left to right](images/j4-pinout.jpg)
+
+### Wiring diagram
+
+![Adapter to board wiring](images/wiring.png)
+
+### Wired up (real-world reference)
+
+![Board wired for a dump](images/wired.jpg)
 
 ## Quick start (dump your own)
 
