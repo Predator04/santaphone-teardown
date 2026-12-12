@@ -17,7 +17,33 @@ A complete 16 MB `read_flash` dump hashes to:
 90be36b7bbdcc88c029baafed7b3a5e7e7581161f14d29cd41da1eed80b70d05
 ```
 
-> The partition table is **not** at the standard `0x8000` offset (the bytes there don't match the `0xAA50` magic), suggesting a custom bootloader layout or flash encryption — not yet mapped. The raw dump itself is not published (copyright + embedded vendor credentials); dump your own and verify against the hash above.
+> The raw dump itself is not published (copyright + embedded vendor credentials); dump your own and verify against the hash above.
+
+### Partition table (dual-OTA)
+
+Standard layout at `0x8000`:
+
+| offset | size | type | label |
+|--------|------|------|-------|
+| `0x009000` | 16 KB | data (nvs) | `nvs` |
+| `0x00d000` | 8 KB | data (otadata) | `otadata` |
+| `0x00f000` | 4 KB | data (phy) | `phy_init` |
+| `0x010000` | 4500 KB | app (factory) | `factory` |
+| `0x480000` | 4500 KB | app (ota_0) | `ota_0` |
+| `0x8f0000` | 4500 KB | app (ota_1) | `ota_1` |
+| `0xd55000` | 2600 KB | data | `storage` |
+
+### App slots (three generations on the chip)
+
+| slot | version | ESP-IDF | built |
+|------|---------|---------|-------|
+| factory | 0.2.7 | v5.3.1 | Jun 17 2025 |
+| ota_0 | 1.0.4 | v5.4-dirty | Dec 3 2025 |
+| ota_1 (**active**) | 2.0.2 | v5.4.1 | Nov 27 2026 |
+
+### OTA & signing
+
+`src_encryption.bin` is a misleading name — it's a standard ESP-IDF app image with a **Secure Boot V2 RSA-3072-PSS signature block** appended. Only the *public* key is on the device, so a stock-firmware-accepted OTA **cannot be forged**. The bootloader itself has **no Secure Boot**, so any unsigned ESP-IDF app can be flashed directly over UART to any app slot. Full analysis in [firmware-analysis.md](firmware-analysis.md).
 
 Reference boot log (normal + download mode): [docs/boot-log.txt](docs/boot-log.txt)
 
