@@ -35,8 +35,8 @@ The firmware is a LiveKit client (`lk_pub.cpp` / `lk_sub.cpp`) with on-device We
 
 These are **vendor-embedded and identical in every shipped device** — not user-specific. They are trivially extracted from the firmware dump. The vendor should rotate them; the RTDB secret is a legacy Firebase secret that grants read/write to `/devices` and `/nonCallLogs`.
 
-- Firebase RTDB legacy secret (`?auth=`): `ReQgasWnY9GYHS5fEZAvaietkQKbhvwUKmyqQ6yv`
-- API key material: `VKciMHtGv8BR38GdB3dVRb0tx48bUCyF` (adjacent to `j37RtpLO.` in the binary)
+- Firebase RTDB legacy secret (`?auth=`): *redacted — vendor-embedded, identical across devices; extractable from the firmware*
+- API key material: *redacted — vendor-embedded, identical across devices; extractable from the firmware*
 
 Treat responsibly — the call-log table can contain metadata for real devices.
 

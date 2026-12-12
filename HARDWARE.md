@@ -33,6 +33,10 @@ A row of 5 gold/solder pads near the ESP32 module. Only the `J4` name is silkscr
 
 > **Finding:** pad 2 is *also* tied to a strapping line that perturbs the ROM `boot:` value if driven high — but it is the receive pin. Pad 4 is the true GPIO0: shorting it to GND yields `boot:0x3 (DOWNLOAD(USB/UART0))`.
 
+![J4 header pad-by-pad](images/j4-pinout.jpg)
+
+![Adapter to board wiring](images/wiring.png)
+
 ## Flashing / dumping the firmware
 
 **Wiring — 3.3 V USB-UART (CP210x recommended; do NOT use a 5 V adapter):**

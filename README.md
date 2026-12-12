@@ -6,7 +6,13 @@ Reverse-engineering documentation for the **Santa's Magical Telephone** (Mr. Chr
 
 - [HARDWARE.md](HARDWARE.md) — board, chips, J4 header pinout, and the UART flashing procedure
 - [FIRMWARE.md](FIRMWARE.md) — firmware image details (ESP-IDF, app version, flash layout, libraries)
-- [CLOUD.md](CLOUD.md) — cloud architecture: Firebase RTDB, the main API, LiveKit WebRTC, endpoints, and embedded credentials
+- [CLOUD.md](CLOUD.md) — cloud architecture: Firebase RTDB, the main API, LiveKit WebRTC, endpoints
+- [SERVER.md](SERVER.md) — how to run your own server (reflash or DNS-redirect paths, reference STT/LLM/TTS stack)
+
+## Images
+
+- [`images/j4-pinout.jpg`](images/j4-pinout.jpg) — annotated board photo, pad-by-pad
+- [`images/wiring.png`](images/wiring.png) — adapter ↔ board wiring diagram
 
 ## Device at a glance
 
