@@ -24,6 +24,17 @@ The board is an ESP32-S3 + ES8311 codec + NS4150 amp — the same hardware famil
 
 - [`images/j4-pinout.jpg`](images/j4-pinout.jpg) — annotated board photo, pad-by-pad
 - [`images/wiring.png`](images/wiring.png) — adapter ↔ board wiring diagram
+- [`images/wired.jpg`](images/wired.jpg) — the board actually wired for a dump (real-world reference)
+
+## Quick start (dump your own)
+
+1. Get a **3.3 V USB-UART adapter** (CP210x) — not 5 V.
+2. Wire: adapter TX → pad 2, RX → pad 1, GND → pad 3 (see `images/wiring.png`).
+3. Short pad 4 (IO0) to pad 3 (GND), then power-cycle.
+4. `esptool.py --port COMx --before no-reset --baud 921600 read_flash 0 0x1000000 firmware.bin`
+5. Verify: SHA256 should match the value in [FIRMWARE.md](FIRMWARE.md).
+
+Full details in [HARDWARE.md](HARDWARE.md).
 
 ## Device at a glance
 

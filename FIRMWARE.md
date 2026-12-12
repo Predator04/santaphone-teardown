@@ -9,6 +9,18 @@
 - Compile time: Nov 27 2026 14:42:31
 - ELF SHA256 (truncated in log): `6ae7b62eb…`
 
+### Full-dump SHA256
+
+A complete 16 MB `read_flash` dump hashes to:
+
+```
+90be36b7bbdcc88c029baafed7b3a5e7e7581161f14d29cd41da1eed80b70d05
+```
+
+> The partition table is **not** at the standard `0x8000` offset (the bytes there don't match the `0xAA50` magic), suggesting a custom bootloader layout or flash encryption — not yet mapped. The raw dump itself is not published (copyright + embedded vendor credentials); dump your own and verify against the hash above.
+
+Reference boot log (normal + download mode): [docs/boot-log.txt](docs/boot-log.txt)
+
 ## Chip / memory (from boot log)
 
 - ESP32-S3, rev v0.2, 240 MHz, dual-core (+ LP core)

@@ -1,0 +1,43 @@
+ESP32-S3 ROM — normal boot (IO0 high / floating):
+==================================================
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0xb (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2810,len:0x490
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xca0
+load:0x403cb700,len:0x27a4
+entry 0x403c88a0
+W (594) flash HPM: HPM mode is optional feature that depends on flash model.
+W (594) flash HPM: HPM mode with DC adjustment is disabled.
+W (603) flash HPM: High performance mode of this flash model hasn't been supported.
+I (612) MSPI Timing: Flash timing tuning index: 2
+I (617) octal_psram: vendor id    : 0x0d (AP)
+I (622) octal_psram: dev id       : 0x02 (generation 3)
+I (628) octal_psram: density      : 0x03 (64 Mbit)
+I (633) octal_psram: good-die     : 0x01 (Pass)
+I (649) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (685) esp_psram: Found 8MB PSRAM device
+I (687) esp_psram: Speed: 120MHz
+I (984) cpu_start: Pro cpu start user code
+I (984) cpu_start: cpu freq: 240000000 Hz
+I (987) app_init: Project name:     main
+I (991) app_init: App version:      2.0.2
+I (996) app_init: Compile time:     Nov 27 2026 14:42:31
+I (1002) app_init: ELF file SHA256:  6ae7b62eb...
+I (1007) app_init: ESP-IDF:          v5.4.1-675-g41ac26292f-dirty
+I (1024) efuse_init: Chip rev:         v0.2
+I (1063) spi_flash: detected chip: generic
+I (1067) spi_flash: flash io: qio
+I (1087) main_task: Started on CPU0
+I (1106) main_task: Calling app_main()
+
+
+ESP32-S3 ROM — download mode (IO0 shorted to GND):
+==================================================
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x3 (DOWNLOAD(USB/UART0))
+waiting for download
